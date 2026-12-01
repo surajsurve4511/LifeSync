@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 50% 98%;
+    --foreground: 20 25% 15%;
+
+    --card: 30 40% 99%;
+    --card-foreground: 20 25% 15%;
+
+    --popover: 30 40% 99%;
+    --popover-foreground: 20 25% 15%;
+
+    --primary: 8 76% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 92%;
+    --secondary-foreground: 210 30% 30%;
+
+    --muted: 30 20% 94%;
+    --muted-foreground: 20 10% 50%;
+
+    --accent: 340 60% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 90%;
+    --input: 30 20% 88%;
+    --ring: 8 76% 65%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 30 30% 96%;
+    --sidebar-foreground: 20 15% 30%;
+    --sidebar-primary: 8 76% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 30% 92%;
+    --sidebar-accent-foreground: 20 15% 25%;
+    --sidebar-border: 30 20% 90%;
+    --sidebar-ring: 8 76% 65%;
+
+    /* LifeSync custom tokens */
+    --coral: 8 76% 65%;
+    --coral-light: 8 80% 90%;
+    --rose: 340 60% 65%;
+    --rose-light: 340 60% 92%;
+    --sky: 200 70% 60%;
+    --sky-light: 200 70% 92%;
+    --mint: 160 50% 55%;
+    --mint-light: 160 50% 90%;
+    --amber: 35 90% 60%;
+    --amber-light: 35 90% 90%;
+    --lavender: 260 50% 65%;
+    --lavender-light: 260 50% 92%;
+    --warm-white: 30 50% 98%;
+    --cream: 35 40% 95%;
+  }
+
+  .dark {
+    --background: 20 20% 8%;
+    --foreground: 30 20% 92%;
+    --card: 20 20% 10%;
+    --card-foreground: 30 20% 92%;
+    --popover: 20 20% 10%;
+    --popover-foreground: 30 20% 92%;
+    --primary: 8 76% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 20 15% 18%;
+    --secondary-foreground: 30 20% 85%;
+    --muted: 20 15% 18%;
+    --muted-foreground: 20 10% 55%;
+    --accent: 340 60% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 35%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 20 15% 20%;
+    --input: 20 15% 20%;
+    --ring: 8 76% 65%;
+    --sidebar-background: 20 20% 7%;
+    --sidebar-foreground: 30 20% 85%;
+    --sidebar-primary: 8 76% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 20 15% 15%;
+    --sidebar-accent-foreground: 30 20% 85%;
+    --sidebar-border: 20 15% 18%;
+    --sidebar-ring: 8 76% 65%;
+    --coral: 8 76% 65%;
+    --coral-light: 8 40% 20%;
+    --rose: 340 60% 65%;
+    --rose-light: 340 30% 20%;
+    --sky: 200 70% 60%;
+    --sky-light: 200 30% 20%;
+    --mint: 160 50% 55%;
+    --mint-light: 160 25% 18%;
+    --amber: 35 90% 60%;
+    --amber-light: 35 40% 20%;
+    --lavender: 260 50% 65%;
+    --lavender-light: 260 25% 20%;
+    --warm-white: 20 20% 8%;
+    --cream: 20 15% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Quicksand', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 shadow-sm;
+  }
+
+  .gradient-coral {
+    background: linear-gradient(135deg, hsl(var(--coral)), hsl(var(--rose)));
+  }
+
+  .gradient-sky {
+    background: linear-gradient(135deg, hsl(var(--sky)), hsl(var(--lavender)));
+  }
+
+  .gradient-mint {
+    background: linear-gradient(135deg, hsl(var(--mint)), hsl(var(--sky)));
+  }
+
+  .gradient-amber {
+    background: linear-gradient(135deg, hsl(var(--amber)), hsl(var(--coral)));
+  }
+
+  .gradient-lavender {
+    background: linear-gradient(135deg, hsl(var(--lavender)), hsl(var(--rose)));
+  }
+
+  .pillar-card {
+    @apply rounded-2xl border border-border/50 bg-card p-5 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5;
+  }
+
+  .pillar-card-static {
+    @apply rounded-2xl border border-border/50 bg-card p-5 shadow-sm;
+  }
+
+  /* Pillar color badges */
+  .pillar-relationship { @apply bg-coral-light text-coral; }
+  .pillar-household { @apply bg-sky-light text-sky; }
+  .pillar-financial { @apply bg-mint-light text-mint; }
+  .pillar-family { @apply bg-amber-light text-amber; }
+  .pillar-health { @apply bg-lavender-light text-lavender; }
+  .pillar-career { @apply bg-sky-light text-sky; }
+  .pillar-future { @apply bg-coral-light text-coral; }
+  .pillar-social { @apply bg-mint-light text-mint; }
+}
+
+/* Animations */
+@keyframes confetti {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(-200px) rotate(720deg) scale(0); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  0% { opacity: 0; transform: translateX(30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.animate-confetti { animation: confetti 2s ease-out forwards; }
+.animate-bounce-in { animation: bounce-in 0.6s ease-out forwards; }
+.animate-fade-in-up { animation: fade-in-up 0.4s ease-out forwards; }
+.animate-slide-in-right { animation: slide-in-right 0.3s ease-out forwards; }
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
